@@ -280,6 +280,9 @@ NON_LOCALSOURCE_DOWNLOADABLE:=
 KCONFIG_TARGETS:=config menuconfig menuconfig-single nconfig nconfig-single gconfig xconfig oldconfig olddefconfig allnoconfig allyesconfig randconfig listnewconfig config-compress
 
 ifneq ($(findstring menuconfig,$(MAKECMDGOALS)),menuconfig)
+# check busybox choices
+DLCHG:=$(shell sed -n 's/^FREETZ_BUSYBOX__CHOICE_ERROR__\(.*\)=y$$/\1/p' $(TOPDIR)/.config 2>/dev/null)
+$(if $(DLCHG),$(error BusyBox choice error: mandatory value(s) not selected: $(DLCHG). Please run "make menuconfig" and fix it))
 # check linux for WSL
 ifeq ($(shell uname -r | grep -q -i 'Microsoft' && echo y),y)
 ifeq ($(FREETZ_TOOLCHAIN_CCACHE),y)
