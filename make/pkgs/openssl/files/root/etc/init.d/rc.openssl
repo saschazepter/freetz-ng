@@ -10,7 +10,8 @@ case $1 in
 	""|load)
 		modreg pkg $DAEMON $DAEMON_LONG_NAME
 		modreg daemon --hide $DAEMON
-		modreg file $DAEMON ${DAEMON}_conf "${DAEMON_CFGFILE##*/}" 0 ${DAEMON}_conf
+		[ -f /mod/etc/default.openssl/openssl_conf.def ] && \
+		  modreg file $DAEMON ${DAEMON}_conf "${DAEMON_CFGFILE##*/}" 0 ${DAEMON}_conf
 
 		echo -n "Setting up $DAEMON_LONG_NAME ... "
 		modlib_defaults "$DAEMON_CFGFILE"
