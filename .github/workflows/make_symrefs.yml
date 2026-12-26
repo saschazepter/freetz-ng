@@ -228,6 +228,7 @@ jobs:
           body: .
           draft: false
           prerelease: false
+          makeLatest: false
           allowUpdates: true
           removeArtifacts: false
           artifacts: "symrefs-*.tar.lzma"
